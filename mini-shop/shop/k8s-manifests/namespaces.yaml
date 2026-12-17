@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: user-ns
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: product-ns
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: order-ns
+---

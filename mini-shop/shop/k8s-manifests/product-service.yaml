@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: product-service
+  namespace: product-ns
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: product-service
+  template:
+    metadata:
+      labels:
+        app: product-service
+    spec:
+      containers:
+        - name: product-service
+          image: abhidevops10/product-service:1.0
+          ports:
+            - containerPort: 8082
+          readinessProbe:
+            httpGet:
+              path: /products
+              port: 8082
+            initialDelaySeconds: 5
+          resources:
+            requests: {cpu: 50m, memory: 96Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: product-service
+  namespace: product-ns
+spec:
+  type: ClusterIP
+  selector:
+    app: product-service
+  ports:
+    - port: 8082
+      targetPort: 8082
